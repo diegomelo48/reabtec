@@ -28,7 +28,7 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos
 
-      - name: Build, sign, export and upload IPA
+      - name: Build and sign IPA
         id: ios-build
         uses: openci-org/flutter-cd@v2.0.8
         with:
@@ -38,12 +38,27 @@ jobs:
           asc-issuer-id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           asc-private-key: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
           distribution-method: app-store
-          upload-to-app-store-connect: "true"
+          upload-to-app-store-connect: "false"
           artifact-name: Reabtec-iOS
 
+      - name: Upload IPA to App Store Connect
+        env:
+          ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+          ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          IPA_PATH: ${{ steps.ios-build.outputs.ipa-path }}
+        run: |
+          set -euo pipefail
+          KEY_PATH="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+          printf '%s' "$ASC_PRIVATE_KEY" > "$KEY_PATH"
+          echo "Enviando IPA para o App Store Connect..."
+          xcrun altool --upload-app --type ios -f "$IPA_PATH" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" --verbose
+          rm -f "$KEY_PATH"
+
       - name: Upload IPA artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: reabtec-ios-ipa
           path: ${{ steps.ios-build.outputs.ipa-path }}
-          if-no-files-found: error
+          if-no-files-found: warn
