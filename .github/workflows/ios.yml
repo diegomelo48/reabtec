@@ -28,7 +28,7 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos
 
-      - name: Build, sign and export IPA
+      - name: Build, sign, export and upload IPA
         id: ios-build
         uses: openci-org/flutter-cd@v2.0.8
         with:
@@ -38,7 +38,7 @@ jobs:
           asc-issuer-id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           asc-private-key: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
           distribution-method: app-store
-          upload-to-app-store-connect: "false"
+          upload-to-app-store-connect: "true"
           artifact-name: Reabtec-iOS
 
       - name: Upload IPA artifact
