@@ -1,4 +1,4 @@
-﻿name: Build iOS - Reabtec
+name: Build iOS - Reabtec
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-ios:
-    name: Build iOS
+    name: Build and sign iOS
     runs-on: macos-15
 
     steps:
@@ -28,12 +28,22 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos
 
-      - name: Build iOS
-        run: flutter build ios --release --no-codesign
+      - name: Build, sign and export IPA
+        id: ios-build
+        uses: openci-org/flutter-cd@v2.0.8
+        with:
+          platform: ios
+          certificate-private-key: ${{ secrets.CERTIFICATE_PRIVATE_KEY }}
+          asc-key-id: ${{ secrets.APP_STORE_CONNECT_KEY_IDENTIFIER }}
+          asc-issuer-id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+          asc-private-key: ${{ secrets.APP_STORE_CONNECT_PRIVATE_KEY }}
+          distribution-method: app-store
+          upload-to-app-store-connect: "false"
+          artifact-name: Reabtec-iOS
 
-      - name: Upload iOS build
+      - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: reabtec-ios-build
-          path: build/ios/iphoneos/Runner.app
+          name: reabtec-ios-ipa
+          path: ${{ steps.ios-build.outputs.ipa-path }}
           if-no-files-found: error
