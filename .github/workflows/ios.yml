@@ -49,11 +49,25 @@ jobs:
           IPA_PATH: ${{ steps.ios-build.outputs.ipa-path }}
         run: |
           set -euo pipefail
-          KEY_PATH="$RUNNER_TEMP/AuthKey_${ASC_KEY_ID}.p8"
+
+          KEY_DIR="$HOME/private_keys"
+          KEY_PATH="$KEY_DIR/AuthKey_${ASC_KEY_ID}.p8"
+
+          mkdir -p "$KEY_DIR"
+          trap 'rm -f "$KEY_PATH"' EXIT
+
           printf '%s' "$ASC_PRIVATE_KEY" > "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+
           echo "Enviando IPA para o App Store Connect..."
-          xcrun altool --upload-app --type ios -f "$IPA_PATH" --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" --verbose
-          rm -f "$KEY_PATH"
+
+          xcrun altool \
+            --upload-app \
+            --type ios \
+            -f "$IPA_PATH" \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID" \
+            --verbose
 
       - name: Upload IPA artifact
         if: always()
