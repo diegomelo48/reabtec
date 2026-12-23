@@ -1,0 +1,8 @@
+Copie para esta pasta as animações do projeto Android (app/src/main/assets):
+
+  animation_lmgcz094.json
+  animation_lmgd1f0s.json
+  animation_lmgd31k2.json
+  animation_lmgd3qbt.json
+
+Se algum faltar, a Home mostra um ícone colorido no lugar.

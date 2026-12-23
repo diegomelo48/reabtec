@@ -1,0 +1,12 @@
+Imagens usadas pelo app (pasta assets/images):
+
+  logotipo.png           JÁ INCLUÍDO - estetoscópio + nome em branco (Home, Sobre, Meu Perfil)
+  app_icone.png          PROVISÓRIO - recorte do estetoscópio gerado a partir do logotipo.png
+                         (tela de escolha Paciente/Profissional e Splash).
+                         >>> SUBSTITUA pelo seu app_icone.png original (mesmo nome). <<<
+  uepa.png               brasão da UEPA (card "Apresentação do Aplicativo")
+  logo_topo.png          banner da tela Apresentação
+  img_orgao_atingido.png Figura 01 (tela Protocolos)
+  img_covid_longa.png    Figura 02 (tela Protocolos)
+
+Se algum arquivo faltar, o app NÃO quebra: mostra um ícone/aviso no lugar.

@@ -1,0 +1,35 @@
+name: reap_pos_covid
+description: "REAP Pós-Covid 19 — Reabilitando Saúde Pós Covid-19"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Guarda no aparelho se o usuário escolheu "Paciente" ou "Profissional de Saúde"
+  shared_preferences: ^2.3.2
+
+  # Firebase — usado SOMENTE pelo "Fale Conosco" (gravar as mensagens).
+  # Não há mais login/cadastro, então firebase_auth foi removido.
+  firebase_core: ^3.6.0
+  cloud_firestore: ^5.4.4
+
+  webview_flutter: ^4.9.0   # tela de Agendamento (Google Forms)
+  lottie: ^3.1.3            # animações dos cards da Home
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+    - assets/lottie/
