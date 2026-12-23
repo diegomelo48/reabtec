@@ -1,7 +1,7 @@
 name: reap_pos_covid
 description: "REAP Pós-Covid 19 — Reabilitando Saúde Pós Covid-19"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: '>=3.6.0 <4.0.0'
